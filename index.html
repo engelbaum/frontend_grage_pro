@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Garage Pro — Ventes & Atelier</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="bg-slate-900 text-slate-100" style="font-family: 'Inter', system-ui, Arial, sans-serif;">
+  <!-- Toast accessible et très lisible (styles dans styles.css) -->
+  <div id="toast" role="alert" aria-live="assertive" class="toast hidden"></div>
+
+  <header class="bg-slate-900/70 backdrop-blur sticky top-0 z-30 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center gap-3">
+      <img src="./assets/logo.svg" alt="Garage Pro" class="h-9 w-auto">
+      <div class="flex-1"></div>
+      <nav class="flex items-center gap-2">
+        <button id="tab-stock" class="tab-btn">Stock</button>
+        <button id="tab-atelier" class="tab-btn">Atelier</button>
+        <button id="tab-ventes" class="tab-btn">Ventes</button>
+        <button id="tab-login" class="tab-btn">Connexion</button>
+        <button id="logout" class="btn-ghost ml-2 hidden">Déconnexion</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-6 space-y-10">
+    <!-- Connexion -->
+    <section id="view-login" class="view">
+      <div class="grid md:grid-cols-2 gap-6 items-start">
+        <div class="card">
+          <h2 class="card-title">Connexion</h2>
+          <form id="login-form" class="grid gap-3">
+            <input class="input" type="email" id="email" placeholder="Email" required />
+            <input class="input" type="password" id="password" placeholder="Mot de passe" required />
+            <button class="btn-primary" type="submit">Se connecter</button>
+          </form>
+        </div>
+        <div class="card">
+          <h2 class="card-title">Créer le premier compte (admin)</h2>
+          <form id="register-form" class="grid gap-3">
+            <input class="input" type="text" id="rname" placeholder="Nom" required />
+            <input class="input" type="email" id="remail" placeholder="Email" required />
+            <input class="input" type="password" id="rpassword" placeholder="Mot de passe" required />
+            <button class="btn-ghost" type="submit">Créer</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stock -->
+    <section id="view-stock" class="view hidden">
+      <div class="flex flex-col gap-4">
+        <div class="flex flex-wrap gap-3 items-center">
+          <h2 class="page-title">Stock</h2>
+          <div class="flex-1"></div>
+          <input id="search" class="input w-64" placeholder="Rechercher (marque, modèle, VIN)..." />
+          <select id="status-filter" class="input w-44">
+            <option value="">Toutes</option>
+            <option value="available">Disponibles</option>
+            <option value="sold">Vendues</option>
+          </select>
+          <button id="reload-cars" class="btn-ghost">Rafraîchir</button>
+        </div>
+
+        <div class="card overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Photos</th><th>Marque</th><th>Modèle</th><th>Année</th>
+                  <th>KM</th><th>Prix (€)</th><th>Statut</th><th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="cars-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Ajouter / Modifier une voiture</h3>
+          <form id="car-form" class="grid md:grid-cols-4 gap-3">
+            <!-- ⬇️ MODIF: inputs remplacés par selects dépendants -->
+            <select id="car-make" name="make" class="input" required></select>
+            <select id="car-model" name="model" class="input" required></select>
+            <!-- ⬆️ MODIF -->
+
+<input name="year" class="input" type="date" min="1980-01-01" max="2100-12-31" required />
+
+
+
+       <input name="mileage" class="input" type="number" placeholder="Kilométrage" required min="0" />
+<input name="price" class="input" type="number" placeholder="Prix (€)" required min="0" step="0.01" />
+
+            <input name="vin" class="input" placeholder="VIN (optionnel)" />
+            <select name="status" class="input">
+              <option value="available">Disponible</option>
+              <option value="sold">Vendu</option>
+            </select>
+            <textarea name="notes" class="input md:col-span-2" placeholder="Notes"></textarea>
+
+            <!-- Upload -->
+            <div class="md:col-span-4">
+              <label class="block text-sm font-medium mb-2">Photos</label>
+              <div id="dropzone" class="dropzone">
+                <input type="file" id="car-photos" class="hidden" multiple accept="image/*" />
+                <div class="pointer-events-none flex items-center gap-3">
+                  <svg class="h-6 w-6 opacity-60" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 16l5-5a3 3 0 014 0l5 5M14 7h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                  <p class="opacity-80">Glissez vos photos ici ou <span class="underline">cliquez pour parcourir</span></p>
+                </div>
+              </div>
+              <div id="previews" class="mt-3 flex flex-wrap gap-2"></div>
+            </div>
+
+            <input type="hidden" name="id" />
+            <div class="md:col-span-2 flex gap-2">
+              <button class="btn-primary flex-1" type="submit">Enregistrer</button>
+              <button class="btn-ghost" type="button" id="reset-car">Nouveau</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Atelier -->
+    <section id="view-atelier" class="view hidden">
+      <div class="flex flex-wrap gap-3 items-center">
+        <h2 class="page-title">Atelier — Ordres de réparation</h2>
+        <div class="flex-1"></div>
+        <select id="repair-filter" class="input w-56">
+          <option value="">Tous</option>
+          <option value="open">Ouverts</option>
+          <option value="in_progress">En cours</option>
+          <option value="done">Terminés</option>
+          <option value="delivered">Livrés</option>
+        </select>
+        <button id="reload-repairs" class="btn-ghost">Rafraîchir</button>
+      </div>
+
+      <div class="card overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Client</th><th>Tél</th><th>Véhicule</th>
+                <th>Problème / Travaux</th><th>Statut</th><th>Devis (€)</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="repairs-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">Créer / Mettre à jour un O.R.</h3>
+        <form id="repair-form" class="grid md:grid-cols-4 gap-3">
+          <input name="customerName" class="input" placeholder="Nom du client" required />
+          <input name="phone" class="input" placeholder="Téléphone" />
+          <input name="vehicle.make" class="input" placeholder="Marque" />
+          <input name="vehicle.model" class="input" placeholder="Modèle" />
+          <input name="vehicle.plate" class="input" placeholder="Plaque" />
+          <input name="vehicle.mileageIn" class="input" type="number" placeholder="KM à l'entrée" />
+          <textarea name="description" class="input md:col-span-2" placeholder="Description du problème" required></textarea>
+          <textarea name="workDone" class="input md:col-span-2" placeholder="Travaux effectués"></textarea>
+          <input name="costEstimate" class="input" type="number" placeholder="Devis (€)" />
+          <select name="status" class="input">
+            <option value="open">Ouvert</option>
+            <option value="in_progress">En cours</option>
+            <option value="done">Terminé</option>
+            <option value="delivered">Livré</option>
+          </select>
+          <input type="hidden" name="id" />
+          <div class="md:col-span-2 flex gap-2">
+            <button class="btn-primary flex-1" type="submit">Enregistrer</button>
+            <button class="btn-ghost" type="button" id="reset-repair">Nouveau</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Ventes -->
+    <section id="view-ventes" class="view hidden">
+      <div class="flex flex-wrap gap-3 items-center">
+        <h2 class="page-title">Ventes</h2>
+      </div>
+
+      <div class="card overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Date</th><th>Client</th><th>Téléphone</th>
+                <th>Véhicule</th><th>Montant (€)</th><th>Facture</th>
+              </tr>
+            </thead>
+            <tbody id="sales-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-8 text-center text-sm text-slate-400">
+    © <span id="year"></span> Garage Pro — Démo
+  </footer>
+
+  <!-- Ton JS existant -->
+  <script src="./app.js"></script>
+  <!-- Nouveau : gestion marque/modèle -->
+  <script src="./brand-models.js"></script>
+</body>
+</html>
