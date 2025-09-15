@@ -16,7 +16,7 @@
 
   <header class="bg-slate-900/70 backdrop-blur sticky top-0 z-30 shadow-sm">
     <div class="max-w-6xl mx-auto px-4 py-3 flex items-center gap-3">
-      <img src="./assets/logo.svg" alt="Garage Pro" class="h-9 w-auto">
+      <img src="./assets/logos.svg" alt="Garage Pro" class="h-9 w-auto">
       <div class="flex-1"></div>
       <nav class="flex items-center gap-2">
         <button id="tab-stock" class="tab-btn">Stock</button>
@@ -38,6 +38,10 @@
             <input class="input" type="email" id="email" placeholder="Email" required />
             <input class="input" type="password" id="password" placeholder="Mot de passe" required />
             <button class="btn-primary" type="submit">Se connecter</button>
+
+            <!-- ⬇️ AJOUT : lien reset mot de passe -->
+            <button id="forgot-btn" type="button" class="btn-ghost">Mot de passe oublié ?</button>
+            <!-- ⬆️ AJOUT -->
           </form>
         </div>
         <div class="card">
@@ -84,18 +88,13 @@
         <div class="card">
           <h3 class="card-title">Ajouter / Modifier une voiture</h3>
           <form id="car-form" class="grid md:grid-cols-4 gap-3">
-            <!-- ⬇️ MODIF: inputs remplacés par selects dépendants -->
+            <!-- Selects dépendants -->
             <select id="car-make" name="make" class="input" required></select>
             <select id="car-model" name="model" class="input" required></select>
-            <!-- ⬆️ MODIF -->
 
-<input name="year" class="input" type="date" min="1980-01-01" max="2100-12-31" required />
-
-
-
-       <input name="mileage" class="input" type="number" placeholder="Kilométrage" required min="0" />
-<input name="price" class="input" type="number" placeholder="Prix (€)" required min="0" step="0.01" />
-
+            <input name="year" class="input" type="date" min="1980-01-01" max="2100-12-31" required />
+            <input name="mileage" class="input" type="number" placeholder="Kilométrage" required min="0" />
+            <input name="price" class="input" type="number" placeholder="Prix (€)" required min="0" step="0.01" />
             <input name="vin" class="input" placeholder="VIN (optionnel)" />
             <select name="status" class="input">
               <option value="available">Disponible</option>
@@ -210,9 +209,9 @@
     © <span id="year"></span> Garage Pro — Démo
   </footer>
 
-  <!-- Ton JS existant -->
-  <script src="./app.js"></script>
-  <!-- Nouveau : gestion marque/modèle -->
+  <!-- ⚠️ D'abord les marques/modèles pour initialiser les selects -->
   <script src="./brand-models.js"></script>
+  <!-- Puis le JS principal -->
+  <script src="./app.js"></script>
 </body>
 </html>

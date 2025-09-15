@@ -1,0 +1,40 @@
+<!-- logo-garage.svg  | Icône clé + silhouette voiture -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 220" width="880" height="220">
+  <!-- Palette : bleu garage + vert validation -->
+  <defs>
+    <linearGradient id="g2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22D3EE"/>
+      <stop offset="1" stop-color="#1D4ED8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Icône clé (à gauche) -->
+  <g transform="translate(60,60)">
+    <circle cx="35" cy="35" r="28" fill="none" stroke="url(#g2)" stroke-width="10"/>
+    <path d="M60 35 H135 l10 12 l10 -12 l10 12" fill="none" stroke="url(#g2)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Silhouette voiture (ligne continue) -->
+  <path d="M200 120
+           C270 60, 380 45, 470 60
+           C540 70, 610 50, 670 65
+           C725 80, 770 105, 820 120"
+        fill="none" stroke="url(#g2)" stroke-width="10" stroke-linecap="round" />
+
+  <!-- Ligne basse -->
+  <path d="M220 155 H820" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Roues -->
+  <circle cx="365" cy="155" r="18" fill="#0B1220" stroke="url(#g2)" stroke-width="6"/>
+  <circle cx="690" cy="155" r="18" fill="#0B1220" stroke="url(#g2)" stroke-width="6"/>
+
+  <!-- Texte marque + baseline -->
+  <text x="200" y="55"
+        font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif"
+        font-weight="900" font-size="44" fill="white">Garage Pro</text>
+  <text x="200" y="90"
+        font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif"
+        font-weight="600" font-size="18" fill="rgba(255,255,255,0.75)" letter-spacing=".6">
+    Ventes · Atelier · Occasions
+  </text>
+</svg>

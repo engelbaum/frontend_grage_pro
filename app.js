@@ -38,6 +38,71 @@ function show(v) {
   Object.values(views).forEach(x => x.classList.add("hidden"));
   views[v]?.classList.remove("hidden");
 }
+// --- Auth state ---
+function setAuth(tok) {
+  state.token = tok;
+  if (tok) localStorage.setItem("token", tok);
+  else localStorage.removeItem("token");
+  qs("#logout").classList.toggle("hidden", !tok);
+}
+
+function show(v) {
+  Object.values(views).forEach(x => x.classList.add("hidden"));
+  views[v]?.classList.remove("hidden");
+}
+
+// === Helpers nav pour onglet actif ===
+const tabs = {
+  stock: document.getElementById("tab-stock"),
+  atelier: document.getElementById("tab-atelier"),
+  ventes: document.getElementById("tab-ventes"),
+  login: document.getElementById("tab-login"),
+};
+
+function markActiveTab(name){
+  Object.values(tabs).forEach(b => b?.classList.remove("is-active"));
+  tabs[name]?.classList.add("is-active");
+}
+
+// quand tu affiches une vue :
+tabs.stock.onclick   = () => { show("stock"); loadCars(); markActiveTab("stock"); };
+tabs.atelier.onclick = () => { show("atelier"); loadRepairs(); markActiveTab("atelier"); };
+tabs.ventes.onclick  = () => { show("ventes"); loadSales(); markActiveTab("ventes"); };
+tabs.login.onclick   = () => { show("login"); markActiveTab("login"); };
+
+// --- Boot ---
+(function () {
+  document.getElementById("year").textContent = new Date().getFullYear();
+  setAuth(state.token);
+  show("stock");
+  loadCars();
+  markActiveTab("stock");   // ⬅️ au boot, on met Stock en actif
+})();
+document.getElementById('forgot-btn')?.addEventListener('click', async () => {
+  const emailField = document.getElementById('email');
+  const email = (emailField?.value || "").trim() || prompt("Entre ton email :") || "";
+  if (!email) return;
+
+  try {
+    await api("/auth/forgot-code", { method: "POST", body: { email } });
+    toast("Un code a été envoyé si l'email existe.");
+
+    const code = prompt("Entre le code reçu par e-mail (6 chiffres) :");
+    if (!code) return;
+    const password = prompt("Nouveau mot de passe :");
+    if (!password) return;
+
+    await api("/auth/reset-code", { method: "POST", body: { email, code, password } });
+    toast("Mot de passe changé. Tu peux te connecter.");
+
+    // 🔐 Important : on se déconnecte côté client au cas où un ancien token traîne
+    setAuth(null);
+    show("login");
+  } catch (err) {
+    toast(err.message || "Réinitialisation impossible", false);
+  }
+});
+
 
 // ================== API HELPER (amélioré) ==================
 async function api(path, { method = "GET", body, auth = false, formData = null } = {}) {
